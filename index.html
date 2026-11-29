@@ -192,16 +192,6 @@
   .shot figcaption { position: absolute; left: 0; bottom: 0; background: var(--black); color: var(--yellow); font-weight: 800; font-size: .95rem; padding: .4rem .8rem; text-align: left; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ticker div { animation: none; } }
 </style>
-<script>
-  // If a photo isn't in the images folder, look for it next to index.html instead
-  window.addEventListener('error', e => {
-    const img = e.target;
-    if (img.tagName !== 'IMG') return;
-    const src = img.getAttribute('src') || '';
-    if (!img.dataset.retried && src.startsWith('images/')) { img.dataset.retried = '1'; img.src = src.slice(7); }
-    else if (img.closest('.ph')) img.remove();
-  }, true);
-</script>
 </head>
 <body>
 
@@ -228,7 +218,7 @@
       <div class="hero-actions"><a class="btn" href="#portfolio">See my work</a><a class="btn red" href="#contact">Let’s connect</a></div>
     </div>
     <figure class="ph" data-file="images/hero.jpg">
-      <img src="images/hero.jpg" alt="Sailor on a ladder painting a bold red and yellow mural" style="object-position:center 30%">
+      <img src="hero.jpg" alt="Sailor on a ladder painting a bold red and yellow mural" style="object-position:center 30%">
     </figure>
   </div>
 
@@ -243,7 +233,7 @@
   <section id="about" class="about-band">
     <div class="wrap about">
       <figure class="ph dark" data-file="images/sailor.jpg">
-        <img src="images/sailor.jpg" alt="Sailor in front of a landscape mural she painted in a living room" style="object-position:center 35%">
+        <img src="sailor.jpg" alt="Sailor in front of a landscape mural she painted in a living room" style="object-position:center 35%">
       </figure>
       <div>
         <h2 class="big">I’m <span>Sailor.</span></h2>
@@ -258,9 +248,9 @@
     <div class="wrap">
       <h2 class="big">Where I’ve <span class="yel">painted</span></h2>
       <div class="hits">
-        <div><figure class="ph dark"><img src="images/live-event.jpg" alt="Sailor painting a mural live at an outdoor event" loading="lazy"></figure><h3>Live at a mural event</h3><p>Painted a mural live, in front of a crowd, at a mural event in Washington State.</p></div>
-        <div><figure class="ph dark"><img src="images/muok-exterior.jpg" alt="Black and white Muay Thai fighter mural on the outside of Muok Boxing" loading="lazy"></figure><h3>Muok Boxing</h3><p>Commissioned to paint several large-scale murals inside and outside a Muay Thai gym in Seattle, each in a different style.</p></div>
-        <div><figure class="ph dark"><img src="images/home-mural.jpg" alt="Hand-painted lake and mountain landscape mural in a living room" loading="lazy"></figure><h3>A family’s living room</h3><p>A private landscape mural wrapping the whole room, designed to make a home feel one of a kind.</p></div>
+        <div><figure class="ph dark"><img src="live-event.jpg" alt="Sailor painting a mural live at an outdoor event" loading="lazy"></figure><h3>Live at a mural event</h3><p>Painted a mural live, in front of a crowd, at a mural event in Washington State.</p></div>
+        <div><figure class="ph dark"><img src="muok-exterior.jpg" alt="Black and white Muay Thai fighter mural on the outside of Muok Boxing" loading="lazy"></figure><h3>Muok Boxing</h3><p>Commissioned to paint several large-scale murals inside and outside a Muay Thai gym in Seattle, each in a different style.</p></div>
+        <div><figure class="ph dark"><img src="home-mural.jpg" alt="Hand-painted lake and mountain landscape mural in a living room" loading="lazy"></figure><h3>A family’s living room</h3><p>A private landscape mural wrapping the whole room, designed to make a home feel one of a kind.</p></div>
       </div>
     </div>
   </section>
@@ -272,8 +262,8 @@
       <h2 class="big">Before. After.</h2>
       <p class="kicker">Drag the slider to see the difference a mural makes.</p>
       <div class="ba" id="ba">
-        <figure class="ph after" data-file="images/after.jpg"><img src="images/after.jpg" alt="The wall after the mural"></figure>
-        <figure class="ph dark before" data-file="images/before.jpg"><img src="images/before.jpg" alt="The wall before the mural"></figure>
+        <figure class="ph after" data-file="images/after.jpg"><img src="after.jpg" alt="The wall after the mural"></figure>
+        <figure class="ph dark before" data-file="images/before.jpg"><img src="before.jpg" alt="The wall before the mural"></figure>
         <span class="ba-tag b">Before</span><span class="ba-tag a">After</span>
         <div class="ba-handle"></div>
         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
@@ -296,27 +286,27 @@
         <button data-filter="home">Home mural</button>
       </div>
       <div class="masonry">
-        <button class="shot" data-cat="muok"><figure><img src="images/muok-1.jpg" alt="Muok Boxing, inside the gym" loading="lazy"></figure></button>
-        <button class="shot" data-cat="live"><figure><img src="images/live-1.jpg" alt="Live mural, finished" loading="lazy"></figure></button>
-        <button class="shot" data-cat="muok"><figure><img src="images/muok-4.jpg" alt="Muok Boxing, ink-style garage door" loading="lazy"></figure></button>
-        <button class="shot" data-cat="home"><figure><img src="images/home-1.jpg" alt="Living room landscape" loading="lazy"></figure></button>
-        <button class="shot" data-cat="muok"><figure><img src="images/muok-2.jpg" alt="Muok Boxing, outside" loading="lazy"></figure></button>
-        <button class="shot" data-cat="live"><figure><img src="images/hero.jpg" alt="Painting the live mural" loading="lazy"></figure></button>
-        <button class="shot" data-cat="muok"><figure><img src="images/muok-5.jpg" alt="Ink-style mural, full view" loading="lazy"></figure></button>
-        <button class="shot" data-cat="home"><figure><img src="images/home-mural.jpg" alt="Living room, lake view" loading="lazy"></figure></button>
-        <button class="shot" data-cat="live"><figure><img src="images/live-2.jpg" alt="Live mural on its building" loading="lazy"></figure></button>
-        <button class="shot" data-cat="muok"><figure><img src="images/muok-3.jpg" alt="Hand-lettering the Muok sign" loading="lazy"></figure></button>
-        <button class="shot" data-cat="muok"><figure><img src="images/muok-6.jpg" alt="Ink-style mural, side view" loading="lazy"></figure></button>
-        <button class="shot" data-cat="home"><figure><img src="images/home-2.jpg" alt="Living room, mountain corner" loading="lazy"></figure></button>
-        <button class="shot" data-cat="live"><figure><img src="images/live-event.jpg" alt="Painting during the event" loading="lazy"></figure></button>
-        <button class="shot" data-cat="muok"><figure><img src="images/muok-exterior.jpg" alt="Muok Boxing, full wall" loading="lazy"></figure></button>
-        <button class="shot" data-cat="muok"><figure><img src="images/muok-7.jpg" alt="Ink-style mural, red seal detail" loading="lazy"></figure></button>
-        <button class="shot" data-cat="home"><figure><img src="images/home-3.jpg" alt="Living room, by the window" loading="lazy"></figure></button>
-        <button class="shot" data-cat="live"><figure><img src="images/live-3.jpg" alt="Painting during the event" loading="lazy"></figure></button>
-        <button class="shot" data-cat="live"><figure><img src="images/live-4.jpg" alt="Detail work up close" loading="lazy"></figure></button>
-        <button class="shot" data-cat="muok"><figure><img src="images/muok-8.jpg" alt="Ink-style mural, up close" loading="lazy"></figure></button>
-        <button class="shot" data-cat="home"><figure><img src="images/sailor.jpg" alt="Me in the finished room" loading="lazy"></figure></button>
-        <button class="shot" data-cat="live"><figure><img src="images/live-5.jpg" alt="Detail work up close" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="muok-1.jpg" alt="Muok Boxing, inside the gym" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="live-1.jpg" alt="Live mural, finished" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="muok-4.jpg" alt="Muok Boxing, ink-style garage door" loading="lazy"></figure></button>
+        <button class="shot" data-cat="home"><figure><img src="home-1.jpg" alt="Living room landscape" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="muok-2.jpg" alt="Muok Boxing, outside" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="hero.jpg" alt="Painting the live mural" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="muok-5.jpg" alt="Ink-style mural, full view" loading="lazy"></figure></button>
+        <button class="shot" data-cat="home"><figure><img src="home-mural.jpg" alt="Living room, lake view" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="live-2.jpg" alt="Live mural on its building" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="muok-3.jpg" alt="Hand-lettering the Muok sign" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="muok-6.jpg" alt="Ink-style mural, side view" loading="lazy"></figure></button>
+        <button class="shot" data-cat="home"><figure><img src="home-2.jpg" alt="Living room, mountain corner" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="live-event.jpg" alt="Painting during the event" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="muok-exterior.jpg" alt="Muok Boxing, full wall" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="muok-7.jpg" alt="Ink-style mural, red seal detail" loading="lazy"></figure></button>
+        <button class="shot" data-cat="home"><figure><img src="home-3.jpg" alt="Living room, by the window" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="live-3.jpg" alt="Painting during the event" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="live-4.jpg" alt="Detail work up close" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="muok-8.jpg" alt="Ink-style mural, up close" loading="lazy"></figure></button>
+        <button class="shot" data-cat="home"><figure><img src="sailor.jpg" alt="Me in the finished room" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="live-5.jpg" alt="Detail work up close" loading="lazy"></figure></button>
       </div>
     </div>
   </section>
