@@ -187,6 +187,7 @@
   .masonry { columns: 3 280px; column-gap: 10px; margin-top: 1.6rem; }
   .shot { display: block; width: 100%; padding: 0; margin: 0 0 10px; border: 0; background: var(--black); cursor: zoom-in; break-inside: avoid; }
   .shot[hidden] { display: none; }
+  @media (max-width: 600px) { .masonry { columns: 2; column-gap: 6px; } .shot { margin-bottom: 6px; } }
   .shot figure { position: relative; margin: 0; }
   .shot img { width: 100%; height: auto; }
   .shot figcaption { position: absolute; left: 0; bottom: 0; background: var(--black); color: var(--yellow); font-weight: 800; font-size: .95rem; padding: .4rem .8rem; text-align: left; }
@@ -275,7 +276,7 @@
   <!-- ============ PORTFOLIO ============
        To add a photo: copy one <button class="shot"> line and change the file name and alt text.
        data-cat is the filter: muok, live or home. -->
-  <section id="portfolio" style="padding-top:0">
+  <section id="portfolio">
     <div class="wrap">
       <h2 class="big">The work</h2>
       <p class="kicker">Take a look and see what fits your space. Tap any photo to see it big.</p>
