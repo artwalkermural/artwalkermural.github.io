@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sailor Walker – art.walker murals</title>
+<meta name="description" content="Sailor Walker designs and paints bold, one-of-a-kind murals for businesses, homes and events. Seattle, Utah and nationwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  /* ============ COLORS (change these to restyle the whole site) ============ */
+  :root {
+    --yellow: #F5D21E;
+    --red: #E3262E;
+    --red-dark: #C81E26;
+    --black: #121212;
+    --white: #FFFFFF;
+    --field: #FFFFFF;      /* form box background */
+    --field-text: #121212;
+    --field-line: #121212;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --field: #1E1E1E; --field-text: #FFFFFF; --field-line: #F5D21E; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --field: #1E1E1E; --field-text: #FFFFFF; --field-line: #F5D21E; color-scheme: dark; }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+  body { margin: 0; background: var(--yellow); color: var(--black);
+    font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.55; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+  .big { font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; line-height: .92; letter-spacing: .01em; margin: 0; }
+  h2.big { font-size: clamp(2.8rem, 8vw, 6rem); }
+  section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+  .kicker { font-weight: 800; font-size: 1.15rem; max-width: 46ch; margin: 1rem 0 0; }
+
+  /* ============ PHOTO SLOTS ============
+     If a photo file is missing, the striped block shows the file name it expects. */
+  .ph { position: relative; margin: 0; overflow: hidden;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 26px, var(--red-dark) 26px 52px); }
+  .ph.dark { background: repeating-linear-gradient(-45deg, #222 0 26px, #1a1a1a 26px 52px); }
+  .ph::after { content: attr(data-file); position: absolute; left: .8rem; bottom: .7rem; font-weight: 800; font-size: .85rem; color: #fff; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+
+  .btn { display: inline-block; padding: 1rem 1.7rem; font-family: Anton, Impact, sans-serif; text-transform: uppercase;
+    font-size: 1.15rem; letter-spacing: .03em; text-decoration: none; border: 0; cursor: pointer; background: var(--black); color: var(--yellow); }
+  .btn:hover { background: var(--red); color: var(--white); }
+  .btn.red { background: var(--red); color: var(--white); }
+  .btn.red:hover { background: var(--black); color: var(--yellow); }
+
+  /* ============ HEADER ============ */
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--black); }
+  header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--black); color: var(--yellow); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: Anton, Impact, sans-serif; font-size: 1.7rem; letter-spacing: .03em; text-decoration: none; }
+  .logo span { color: var(--red); }
+  .nav ul { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; align-items: center; }
+  .nav ul a { text-decoration: none; font-weight: 800; }
+  .nav ul a:hover { color: var(--white); }
+  .nav .btn { padding: .55rem 1.1rem; font-size: 1rem; background: var(--red); color: var(--white); }
+  .menu-btn { display: none; background: none; border: 0; font: inherit; font-weight: 800; color: var(--yellow); cursor: pointer; padding: .5rem; }
+  @media (max-width: 760px) {
+    .menu-btn { display: block; }
+    .nav ul { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: flex-start;
+      background: var(--black); padding: 1.4rem 1.25rem; gap: 1.1rem; }
+    .nav ul.open { display: flex; }
+  }
+
+  /* ============ HERO ============ */
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; min-height: min(88vh, 760px); }
+  .hero .copy { padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 { font-size: clamp(4rem, 11vw, 9.5rem); }
+  .hero h1 span { display: block; color: var(--red); }
+  .hero .kicker { font-size: 1.3rem; margin: 1.4rem 0 1.8rem; }
+  .hero .ph { min-height: 380px; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; min-height: 0; } }
+
+  /* ticker bar */
+  .ticker { background: var(--red); color: var(--white); overflow: hidden; white-space: nowrap; }
+  .ticker div { display: inline-block; padding: .9rem 0; font-family: Anton, Impact, sans-serif; font-size: clamp(1.2rem, 2.6vw, 1.7rem); text-transform: uppercase; letter-spacing: .03em; animation: slide 28s linear infinite; }
+  .ticker span { margin: 0 1.4rem; }
+  .ticker span.star { color: var(--yellow); margin: 0; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ============ CASE STUDY ============ */
+  .case-band { background: var(--black); color: var(--white); }
+  .case { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .case h2 span { color: var(--yellow); display: block; }
+  .case .tag { display: inline-block; background: var(--red); color: #fff; font-weight: 800; padding: .3rem .8rem; margin-bottom: 1.2rem; }
+  .case p { color: #d9d9d9; max-width: 48ch; }
+  .case .ph { aspect-ratio: 4 / 5; }
+  .hits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 3.5rem; border-top: 3px solid var(--yellow); }
+  .hits div { padding: 1.4rem 1.4rem 0 0; }
+  .hits h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.6rem; color: var(--yellow); margin: 0 0 .3rem; }
+  .hits p { margin: 0; color: #d9d9d9; }
+  @media (max-width: 760px) { .case, .hits { grid-template-columns: 1fr; } }
+
+  /* ============ BEFORE / AFTER SLIDER ============ */
+  .ba { position: relative; aspect-ratio: 16 / 9; overflow: hidden; margin-top: 2.2rem; border: 6px solid var(--black); user-select: none; touch-action: pan-y; }
+  .ba .ph { position: absolute; inset: 0; }
+  .ba .before { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); z-index: 2; }
+  .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 6px; margin-left: -3px; background: var(--yellow); z-index: 3; pointer-events: none; }
+  .ba-handle::after { content: "⇆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 56px; height: 56px; background: var(--yellow); color: var(--black); border: 4px solid var(--black);
+    display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 4; margin: 0; }
+  .ba-tag { position: absolute; top: 1rem; z-index: 3; padding: .35rem .9rem; font-family: Anton, Impact, sans-serif; text-transform: uppercase; font-size: 1.1rem; }
+  .ba-tag.b { left: 1rem; background: var(--black); color: var(--yellow); }
+  .ba-tag.a { right: 1rem; background: var(--red); color: #fff; }
+  @media (max-width: 760px) { .ba { aspect-ratio: 4 / 3; } }
+
+  /* ============ PROCESS (rounds) ============ */
+  .rounds { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2.5rem; border: 4px solid var(--black); }
+  .round { padding: 1.8rem; background: var(--white); }
+  .round + .round { border-left: 4px solid var(--black); }
+  .round .no { font-family: Anton, Impact, sans-serif; text-transform: uppercase; font-size: 1.1rem; background: var(--black); color: var(--yellow); display: inline-block; padding: .2rem .7rem; }
+  .round h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 2rem; line-height: 1; margin: 1rem 0 .6rem; }
+  .round p { margin: 0; }
+  @media (max-width: 860px) { .rounds { grid-template-columns: 1fr; } .round + .round { border-left: 0; border-top: 4px solid var(--black); } }
+
+  /* ============ ABOUT ============ */
+  .about-band { background: var(--red); color: var(--white); }
+  .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .about .ph { aspect-ratio: 3 / 4; border: 6px solid var(--black); }
+  .about h2 span { color: var(--yellow); }
+  .about p { max-width: 54ch; font-size: 1.12rem; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+
+  /* ============ PORTFOLIO ============
+     To add a photo: copy one <button> block and change the file name and caption. */
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 8px; margin-top: 2.5rem; }
+  .grid button { padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; font: inherit; text-align: left; }
+  .grid .ph { width: 100%; height: 100%; }
+  .grid .tall { grid-row: span 2; }
+  .grid .wide { grid-column: span 2; }
+  .grid figcaption { position: absolute; left: 0; bottom: 0; z-index: 2; background: var(--black); color: var(--yellow); font-weight: 800; font-size: .95rem; padding: .4rem .8rem; }
+  .grid .ph::after { bottom: auto; top: .7rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; } }
+
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(12,12,12,.95); display: none; place-items: center; padding: 1.5rem; }
+  .lightbox.open { display: grid; }
+  .lightbox img { max-height: 82vh; }
+  .lightbox p { color: var(--yellow); text-align: center; font-weight: 800; margin: 1rem 0 0; }
+  .lightbox button { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 1rem); right: 1rem; }
+
+  /* ============ CONTACT ============ */
+  .contact-band { background: var(--black); color: var(--white); }
+  .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); }
+  .contact h2 span { color: var(--red); display: block; }
+  .contact .kicker { color: #d9d9d9; font-weight: 700; }
+  .details dt { font-family: Anton, Impact, sans-serif; text-transform: uppercase; color: var(--yellow); font-size: 1.2rem; margin-top: 1.4rem; }
+  .details dd { margin: .1rem 0 0; font-size: 1.15rem; }
+  form { background: var(--yellow); color: var(--black); padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: 1rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { font-weight: 800; font-size: .95rem; display: grid; gap: .35rem; }
+  input, select, textarea { font: inherit; font-weight: 400; padding: .8rem .9rem; border: 3px solid var(--field-line); border-radius: 0; background: var(--field); color: var(--field-text); }
+  textarea { min-height: 130px; resize: vertical; }
+  .form-note { font-size: .9rem; margin: 0; }
+  @media (max-width: 760px) { .contact, .two { grid-template-columns: 1fr; } }
+
+  footer { background: var(--black); color: #9a9a9a; border-top: 3px solid var(--red); padding: 1.6rem 0; font-size: .95rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+  .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .yel { color: var(--yellow); }
+  .case-band .hits { margin-top: 2.2rem; }
+  .hits h3 { font-size: 1.9rem; }
+  .share { margin-top: 2rem; background: var(--yellow); color: var(--black); }
+  .share:hover { background: var(--red); color: var(--white); }
+  .share-msg { color: var(--yellow); font-weight: 800; min-height: 1.5em; margin: .6rem 0 0; }
+  .hits figure { aspect-ratio: 4 / 3; margin: 0 0 1rem; border: 4px solid var(--yellow); }
+  .hits div { padding-right: 1.4rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 0; }
+  .filters button { font-family: Anton, Impact, sans-serif; text-transform: uppercase; font-size: 1.05rem; letter-spacing: .03em;
+    padding: .55rem 1rem; border: 3px solid var(--black); background: transparent; color: var(--black); cursor: pointer; }
+  .filters button.on, .filters button:hover { background: var(--black); color: var(--yellow); }
+  .masonry { columns: 3 280px; column-gap: 10px; margin-top: 1.6rem; }
+  .shot { display: block; width: 100%; padding: 0; margin: 0 0 10px; border: 0; background: var(--black); cursor: zoom-in; break-inside: avoid; }
+  .shot[hidden] { display: none; }
+  .shot figure { position: relative; margin: 0; }
+  .shot img { width: 100%; height: auto; }
+  .shot figcaption { position: absolute; left: 0; bottom: 0; background: var(--black); color: var(--yellow); font-weight: 800; font-size: .95rem; padding: .4rem .8rem; text-align: left; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ticker div { animation: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="logo" href="#top">ART<span>.</span>WALKER</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">My work</a></li>
+      <li><a href="#process">How it works</a></li>
+      <li><a class="btn" href="#contact">Let’s connect</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="copy">
+      <h1 class="big">Murals that <span>stop traffic.</span></h1>
+      <p class="kicker">I’m Sailor Walker. I design and paint bold, one-of-a-kind murals for businesses, homes and communities.</p>
+      <div class="hero-actions"><a class="btn" href="#portfolio">See my work</a><a class="btn red" href="#contact">Let’s connect</a></div>
+    </div>
+    <figure class="ph" data-file="images/hero.jpg">
+      <img src="images/hero.jpg" alt="Sailor on a ladder painting a bold red and yellow mural" style="object-position:center 30%" onerror="this.remove()">
+    </figure>
+  </div>
+
+  <div class="ticker" aria-label="Murals for businesses, homes and events. Based in Seattle and Utah, painting nationwide.">
+    <div aria-hidden="true">
+      <span>Seattle</span><span class="star">★</span><span>Utah</span><span class="star">★</span><span>Nationwide</span><span class="star">★</span><span>Live murals</span><span class="star">★</span><span>Businesses</span><span class="star">★</span><span>Homes</span><span class="star">★</span>
+      <span>Seattle</span><span class="star">★</span><span>Utah</span><span class="star">★</span><span>Nationwide</span><span class="star">★</span><span>Live murals</span><span class="star">★</span><span>Businesses</span><span class="star">★</span><span>Homes</span><span class="star">★</span>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="about-band">
+    <div class="wrap about">
+      <figure class="ph dark" data-file="images/sailor.jpg">
+        <img src="images/sailor.jpg" alt="Sailor in front of a landscape mural she painted in a living room" style="object-position:center 35%" onerror="this.remove()">
+      </figure>
+      <div>
+        <h2 class="big">I’m <span>Sailor.</span></h2>
+        <p>I grew up in Ellensburg, Washington, a small rodeo town built on hard work and community, and today I live in Utah. My background is in custom art and tattooing, and now my focus is murals, wherever they take me.</p>
+        <p>I create every design myself, from the first sketch to the last brushstroke. I love bold color and illustrative style, but I can adapt to any look, space or idea. No two walls I paint are the same.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHERE I'VE PAINTED ============ -->
+  <section id="work" class="case-band">
+    <div class="wrap">
+      <h2 class="big">Where I’ve <span class="yel">painted</span></h2>
+      <div class="hits">
+        <div><figure class="ph dark"><img src="images/live-event.jpg" alt="Sailor painting a mural live at an outdoor event" loading="lazy" onerror="this.remove()"></figure><h3>Live at a mural event</h3><p>Painted a mural live, in front of a crowd, at a mural event in Washington State.</p></div>
+        <div><figure class="ph dark"><img src="images/muok-exterior.jpg" alt="Black and white Muay Thai fighter mural on the outside of Muok Boxing" loading="lazy" onerror="this.remove()"></figure><h3>Muok Boxing</h3><p>Commissioned to paint several large-scale murals inside and outside a Muay Thai gym in Seattle, each in a different style.</p></div>
+        <div><figure class="ph dark"><img src="images/home-mural.jpg" alt="Hand-painted lake and mountain landscape mural in a living room" loading="lazy" onerror="this.remove()"></figure><h3>A family’s living room</h3><p>A private landscape mural wrapping the whole room, designed to make a home feel one of a kind.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER: turned off until we have a before and after photo taken from the same spot.
+  
+  <section>
+    <div class="wrap">
+      <h2 class="big">Before. After.</h2>
+      <p class="kicker">Drag the slider to see the difference a mural makes.</p>
+      <div class="ba" id="ba">
+        <figure class="ph after" data-file="images/after.jpg"><img src="images/after.jpg" alt="The wall after the mural" onerror="this.remove()"></figure>
+        <figure class="ph dark before" data-file="images/before.jpg"><img src="images/before.jpg" alt="The wall before the mural" onerror="this.remove()"></figure>
+        <span class="ba-tag b">Before</span><span class="ba-tag a">After</span>
+        <div class="ba-handle"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- ============ PORTFOLIO ============
+       To add a photo: copy one <button class="shot"> line and change the file name and alt text.
+       data-cat is the filter: muok, live or home. -->
+  <section id="portfolio" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="big">The work</h2>
+      <p class="kicker">Take a look and see what fits your space. Tap any photo to see it big.</p>
+      <div class="filters" role="group" aria-label="Filter the work">
+        <button class="on" data-filter="all">All</button>
+        <button data-filter="muok">Muok Boxing</button>
+        <button data-filter="live">Live mural</button>
+        <button data-filter="home">Home mural</button>
+      </div>
+      <div class="masonry">
+        <button class="shot" data-cat="muok"><figure><img src="images/muok-1.jpg" alt="Muok Boxing, inside the gym" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="images/live-1.jpg" alt="Live mural, finished" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="images/muok-4.jpg" alt="Muok Boxing, ink-style garage door" loading="lazy"></figure></button>
+        <button class="shot" data-cat="home"><figure><img src="images/home-1.jpg" alt="Living room landscape" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="images/muok-2.jpg" alt="Muok Boxing, outside" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="images/hero.jpg" alt="Painting the live mural" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="images/muok-5.jpg" alt="Ink-style mural, full view" loading="lazy"></figure></button>
+        <button class="shot" data-cat="home"><figure><img src="images/home-mural.jpg" alt="Living room, lake view" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="images/live-2.jpg" alt="Live mural on its building" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="images/muok-3.jpg" alt="Hand-lettering the Muok sign" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="images/muok-6.jpg" alt="Ink-style mural, side view" loading="lazy"></figure></button>
+        <button class="shot" data-cat="home"><figure><img src="images/home-2.jpg" alt="Living room, mountain corner" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="images/live-event.jpg" alt="Painting during the event" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="images/muok-exterior.jpg" alt="Muok Boxing, full wall" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="images/muok-7.jpg" alt="Ink-style mural, red seal detail" loading="lazy"></figure></button>
+        <button class="shot" data-cat="home"><figure><img src="images/home-3.jpg" alt="Living room, by the window" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="images/live-3.jpg" alt="Painting during the event" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="images/live-4.jpg" alt="Detail work up close" loading="lazy"></figure></button>
+        <button class="shot" data-cat="muok"><figure><img src="images/muok-8.jpg" alt="Ink-style mural, up close" loading="lazy"></figure></button>
+        <button class="shot" data-cat="home"><figure><img src="images/sailor.jpg" alt="Me in the finished room" loading="lazy"></figure></button>
+        <button class="shot" data-cat="live"><figure><img src="images/live-5.jpg" alt="Detail work up close" loading="lazy"></figure></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="big">How it works</h2>
+      <div class="rounds">
+        <div class="round"><span class="no">Round 1</span><h3>We talk</h3><p>Tell me about your space and what you want people to feel.</p></div>
+        <div class="round"><span class="no">Round 2</span><h3>I design</h3><p>I draw a custom design just for your wall, and we shape it together.</p></div>
+        <div class="round"><span class="no">Round 3</span><h3>I paint</h3><p>Every line and letter, done by hand.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact-band">
+    <div class="wrap contact">
+      <div>
+        <h2 class="big">Got a wall? <span>Let’s connect.</span></h2>
+        <p class="kicker">Business, home or event, tell me what you have in mind. I’ll get back to you within 1–2 business days.</p>
+        <dl class="details">
+          <dt>Email</dt><dd><a href="mailto:yellahair05@gmail.com">yellahair05@gmail.com</a></dd>
+          <dt>Phone</dt><dd><a href="tel:+15098565688">+1 (509) 856-5688</a></dd>
+          <dt>Based in</dt><dd>Seattle, WA and Utah, painting nationwide</dd>
+        </dl>
+        <button class="btn share" type="button" id="share">Share this site</button>
+        <p class="share-msg" id="share-msg" role="status"></p>
+      </div>
+      <form id="inquiry">
+        <div class="two">
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <div class="two">
+          <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+          <label>Project type
+            <select name="type" required>
+              <option value="">Choose one</option>
+              <option>Business</option><option>Home</option>
+              <option>Event or live mural</option><option>Community or public art</option><option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label>Wall size (optional)<input name="size" placeholder="For example, 20 ft × 10 ft"></label>
+        <label>About your project<textarea name="message" required></textarea></label>
+        <div><button class="btn red" type="submit">Send message</button></div>
+        <p class="form-note">This opens your email app with everything filled in, ready to send.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sailor Elizabeth Walker</span>
+    <span>Seattle, Utah and nationwide</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="btn" id="lb-close">Close</button>
+  <div><img id="lb-img" alt=""><p id="lb-cap"></p></div>
+</div>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', menu.classList.toggle('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // Before/after slider (only runs when that section is turned on)
+  const ba = document.getElementById('ba');
+  if (ba) ba.querySelector('input').addEventListener('input', e => ba.style.setProperty('--pos', e.target.value + '%'));
+
+  // Portfolio filters
+  document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(b => b.classList.toggle('on', b === btn));
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.shot').forEach(s => s.hidden = !(f === 'all' || s.dataset.cat === f));
+  }));
+
+  // Portfolio lightbox
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => {
+    const img = b.querySelector('img');
+    if (!img) return; // photo not added yet
+    lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = '';
+    lb.classList.add('open'); document.getElementById('lb-close').focus();
+  }));
+  const closeLb = () => lb.classList.remove('open');
+  document.getElementById('lb-close').addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+  // Contact form: opens the visitor's email app with everything filled in
+  document.getElementById('inquiry').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone')}\nProject type: ${f.get('type')}\nWall size: ${f.get('size')}\n\n${f.get('message')}`;
+    location.href = 'mailto:yellahair05@gmail.com?subject=' + encodeURIComponent('Mural inquiry from ' + f.get('name')) + '&body=' + encodeURIComponent(body);
+  });
+  // Share button: uses the phone's share menu, or copies the link on a computer
+  document.getElementById('share').addEventListener('click', async () => {
+    const msg = document.getElementById('share-msg');
+    const data = { title: 'Sailor Walker murals', text: 'Check out these murals by Sailor Walker', url: location.href };
+    try {
+      if (navigator.share) { await navigator.share(data); }
+      else { await navigator.clipboard.writeText(location.href); msg.textContent = 'Link copied. Paste it anywhere to share.'; }
+    } catch (err) {
+      if (err.name !== 'AbortError') msg.textContent = 'Copy this link to share: ' + location.href;
+    }
+  });
+</script>
+</body>
+</html>
